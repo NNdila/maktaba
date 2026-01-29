@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Living Library - Your Visual Book Sanctuary</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Bellota+Text:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Authentication Screen -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-decoration"></div>
+            <h1 class="auth-title">The Living Library</h1>
+            <p class="auth-subtitle">Where stories breathe and memories bloom</p>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <div class="input-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="auth-btn">Enter Your Library</button>
+                <p class="auth-switch">New here? <span id="showSignup">Create an account</span></p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form">
+                <h2>Join The Collection</h2>
+                <div class="input-group">
+                    <label for="signupName">Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="input-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required minlength="6">
+                </div>
+                <button type="submit" class="auth-btn">Begin Your Journey</button>
+                <p class="auth-switch">Already have an account? <span id="showLogin">Sign in</span></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Weather Window -->
+        <div class="weather-window" id="weatherWindow">
+            <div class="weather-content">
+                <div class="weather-icon"></div>
+                <div class="weather-info">
+                    <span class="weather-temp"></span>
+                    <span class="weather-desc"></span>
+                </div>
+                <div class="rain-overlay" id="rainOverlay"></div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <h1 class="site-title">The Living Library</h1>
+                <div class="header-actions">
+                    <button class="btn-primary" id="addBookBtn">+ Add Book</button>
+                    <button class="btn-secondary" id="statsBtn">📊 Stats</button>
+                    <button class="btn-secondary" id="quoteBtn">💭 Quote</button>
+                    <button class="btn-logout" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Category Filters -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-category="all">All Books</button>
+            <button class="filter-btn" data-category="Poetry">Poetry</button>
+            <button class="filter-btn" data-category="Fanfic">Fanfic</button>
+            <button class="filter-btn" data-category="Tech/BIT">Tech/BIT</button>
+            <button class="filter-btn" data-category="Fiction">Fiction</button>
+        </div>
+
+        <!-- Bookshelf -->
+        <main class="bookshelf-container">
+            <div class="shelf-wrapper">
+                <div class="shelf" id="toReadShelf">
+                    <h2 class="shelf-label">To Read</h2>
+                    <div class="books-row" data-status="To Read"></div>
+                    <div class="shelf-wood"></div>
+                </div>
+
+                <div class="shelf" id="readingShelf">
+                    <h2 class="shelf-label">Currently Reading</h2>
+                    <div class="books-row" data-status="Reading"></div>
+                    <div class="shelf-wood"></div>
+                </div>
+
+                <div class="shelf" id="completedShelf">
+                    <h2 class="shelf-label">Completed</h2>
+                    <div class="books-row" data-status="Completed"></div>
+                    <div class="shelf-wood"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Add Book Modal -->
+        <div id="addBookModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <h2>Add a New Book</h2>
+                <form id="addBookForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="bookTitle">Title *</label>
+                            <input type="text" id="bookTitle" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="bookAuthor">Author *</label>
+                            <input type="text" id="bookAuthor" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="bookCategory">Category *</label>
+                            <select id="bookCategory" required>
+                                <option value="">Select a category</option>
+                                <option value="Poetry">Poetry</option>
+                                <option value="Fanfic">Fanfic</option>
+                                <option value="Tech/BIT">Tech/BIT</option>
+                                <option value="Fiction">Fiction</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="bookStatus">Reading Status *</label>
+                            <select id="bookStatus" required>
+                                <option value="To Read">To Read</option>
+                                <option value="Reading">Reading</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="bookPages">Page Count *</label>
+                            <input type="number" id="bookPages" min="1" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="bookRating">Star Rating</label>
+                            <div class="star-rating" id="starRating">
+                                <span class="star" data-rating="1">☆</span>
+                                <span class="star" data-rating="2">☆</span>
+                                <span class="star" data-rating="3">☆</span>
+                                <span class="star" data-rating="4">☆</span>
+                                <span class="star" data-rating="5">☆</span>
+                            </div>
+                            <input type="hidden" id="bookRating" value="0">
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="bookCover">Cover Image URL</label>
+                            <input type="url" id="bookCover" placeholder="https://...">
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="bookQuote">Favorite Quote (optional)</label>
+                            <textarea id="bookQuote" rows="3" placeholder="A memorable line from this book..."></textarea>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="bookAU">Alternate Universe / What If? (optional)</label>
+                            <textarea id="bookAU" rows="3" placeholder="Your reimagined ending or AU version..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Add to Library</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Stats Dashboard Modal -->
+        <div id="statsModal" class="modal">
+            <div class="modal-content stats-modal">
+                <span class="modal-close">&times;</span>
+                <h2>Your Reading Journey</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Books</h3>
+                        <p class="stat-number" id="totalBooks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completed This Month</h3>
+                        <p class="stat-number" id="monthlyBooks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Pages Read</h3>
+                        <p class="stat-number" id="totalPages">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Rating</h3>
+                        <p class="stat-number" id="avgRating">0</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Genre Distribution</h3>
+                    <canvas id="genreChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote Graveyard Modal -->
+        <div id="quoteModal" class="modal">
+            <div class="modal-content quote-modal">
+                <span class="modal-close">&times;</span>
+                <h2>The Quote Graveyard</h2>
+                <div class="quote-display" id="quoteDisplay">
+                    <p class="quote-text"></p>
+                    <p class="quote-source"></p>
+                </div>
+                <button class="btn-secondary" id="revealQuote">Reveal Another Soul</button>
+            </div>
+        </div>
+
+        <!-- Book Detail Modal -->
+        <div id="bookDetailModal" class="modal">
+            <div class="modal-content book-detail-modal">
+                <span class="modal-close">&times;</span>
+                <div class="book-detail-content">
+                    <div class="book-detail-header">
+                        <h2 id="detailTitle"></h2>
+                        <div class="book-detail-actions">
+                            <button class="btn-au" id="toggleAU">Show AU</button>
+                            <button class="btn-clean" id="cleanBook">✨ Clean</button>
+                            <button class="btn-delete" id="deleteBook">🗑️ Delete</button>
+                        </div>
+                    </div>
+                    <div class="book-detail-body">
+                        <div class="detail-main" id="detailMain">
+                            <p><strong>Author:</strong> <span id="detailAuthor"></span></p>
+                            <p><strong>Category:</strong> <span id="detailCategory"></span></p>
+                            <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+                            <p><strong>Pages:</strong> <span id="detailPages"></span></p>
+                            <p><strong>Rating:</strong> <span id="detailRating"></span></p>
+                            <div id="detailQuoteSection" class="detail-quote">
+                                <strong>Favorite Quote:</strong>
+                                <p id="detailQuote"></p>
+                            </div>
+                        </div>
+                        <div class="detail-au hidden" id="detailAU">
+                            <h3>Alternate Universe</h3>
+                            <p id="detailAUText"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
